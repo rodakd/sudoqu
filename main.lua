@@ -47,3 +47,7 @@ end
 function love.keypressed(key)
     game:handleKey(key)
 end
+
+function love.textinput(text)
+    game:handleTextInput(text)
+end
