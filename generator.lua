@@ -98,6 +98,7 @@ local CLUES = {
     easy = 38,
     medium = 30,
     hard = 24,
+    dev = 80,
 }
 
 function Generator.generate(difficulty)

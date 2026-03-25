@@ -5,6 +5,8 @@ local Grid = require("grid")
 local Stats = require("stats")
 local Net = require("net")
 
+local DEV_MODE = os.getenv("SUDOQU_DEV") == "1"
+
 local Game = {}
 Game.__index = Game
 
@@ -201,18 +203,18 @@ function Game:goMenu()
 end
 
 function Game:startSP(difficulty)
-    self.difficulty = difficulty
+    self.difficulty = DEV_MODE and "dev" or difficulty
     self.state = "generating"
     self.timer = 0
     Anim.clear()
 end
 
 function Game:startMPCreate(difficulty)
-    self.difficulty = difficulty
+    self.difficulty = DEV_MODE and "dev" or difficulty
     self.timer = 0
     Anim.clear()
 
-    local puzzle, solution, given = Generator.generate(difficulty)
+    local puzzle, solution, given = Generator.generate(self.difficulty)
     self.grid:setBoard(puzzle, solution, given)
     self.mpPuzzleData = serializePuzzle(puzzle, solution, given)
 
@@ -765,11 +767,11 @@ function Game:drawWinOverlay(title, showStars, isMP)
         love.graphics.setColor(Theme.starColor())
         local starNum = "+" .. self.winStars
         local snw = font:getWidth(starNum)
-        local starSize = font:getHeight()
-        local totalW = snw + starSize * 0.7
+        local starSize = font:getHeight() * 0.7
+        local totalW = snw + starSize * 0.55 + starSize
         local sx = (w - totalW) / 2
         love.graphics.print(starNum, sx, h * 0.52)
-        Theme.drawStar(sx + snw + starSize * 0.35, h * 0.52 + font:getHeight() * 0.5, starSize)
+        Theme.drawStar(sx + snw + starSize * 0.55, h * 0.52 + font:getHeight() * 0.5, starSize)
     end
 
     local tap = "Tap to continue"

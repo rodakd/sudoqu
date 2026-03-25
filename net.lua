@@ -2,8 +2,8 @@ local socket = require("socket")
 
 local Net = {}
 
-local SERVER_HOST = "localhost"
-local SERVER_PORT = 12345
+local SERVER_HOST = os.getenv("SUDOQU_HOST") or "localhost"
+local SERVER_PORT = tonumber(os.getenv("SUDOQU_PORT")) or 12345
 
 local conn = nil
 local buffer = ""
