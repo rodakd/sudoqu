@@ -2,6 +2,8 @@
 
 A Sudoku game built with [Love2D](https://love2d.org). Psychedelic color theme, procedural ambient music, auto-generated puzzles with guaranteed unique solutions.
 
+![preview](preview.gif)
+
 ## Features
 
 - 3 difficulty levels (Easy / Medium / Hard)
