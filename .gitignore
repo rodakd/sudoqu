@@ -2,3 +2,4 @@ build/
 love-win64/
 .cursor/
 memory-bank/
+.DS_Store
